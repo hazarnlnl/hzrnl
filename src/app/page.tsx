@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { MotionConfig, motion, useMotionValueEvent, useScroll, type Variants } from "framer-motion";
-import Image from "next/image";
 import Header from "./Header";
 import IndexGrid from "./work/IndexGrid";
 
@@ -22,35 +21,32 @@ const itemVariants: Variants = {
 // Project names sit lighter than the headline and turn black on hover
 const NAME_CLASS = "text-[#8c8c8c] transition-colors duration-150 group-hover:text-black";
 
-// An app icon a bit taller than the text. Negative margins keep it from pushing the lines apart.
-const APP_ICON_CLASS =
-  "relative -top-[0.06em] -my-[0.3em] mr-[0.3em] inline-flex size-[1.45em] items-center justify-center rounded-[25%] align-middle";
+// A flat logo drawn in the text color, so it turns black with the name on hover
+const LOGO_CLASS = "relative -top-[0.08em] mr-[0.28em] inline-block size-[0.95em] align-middle";
 
-// The silver Prompt Journey app icon
-function PromptJourneyIcon() {
+// Prompt Journey mark, painted with the current text color through a mask
+function PromptJourneyLogo() {
   return (
     <span
       aria-hidden
-      className={`${APP_ICON_CLASS} shadow-[inset_0_0_0.5px_0.5px_rgb(214_214_214/0.5)]`}
+      className={`${LOGO_CLASS} bg-current`}
       style={{
-        backgroundImage:
-          "linear-gradient(136.67deg, #f3f3f3 2.6%, #e7e8ee 27.1%, #c2c5d5 46.2%, #babcca 59.6%, #e7e8ee 85.5%, #f3f3f3 97%)",
+        maskImage: "url(/prompt-journey-mark.svg)",
+        maskSize: "contain",
+        maskRepeat: "no-repeat",
+        maskPosition: "center",
       }}
-    >
-      <Image src="/prompt-journey-mark.svg" alt="" width={77} height={78} loading="eager" unoptimized className="h-auto w-[53.5%]" />
-    </span>
+    />
   );
 }
 
-// Placeholder Cargo icon until the real logo exists: a dark tile with a simple box mark
-function CargoIcon() {
+// Placeholder Cargo logo until the real one exists: a simple box outline
+function CargoLogo() {
   return (
-    <span aria-hidden className={`${APP_ICON_CLASS} bg-gradient-to-br from-[#3a3a3a] to-[#1a1a1a]`}>
-      <svg viewBox="0 0 24 24" fill="none" stroke="#f2f2f2" strokeWidth="2" strokeLinejoin="round" className="w-[55%]">
-        <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z" />
-        <path d="M4 7.5 12 12l8-4.5M12 12v9" />
-      </svg>
-    </span>
+    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.75" strokeLinejoin="round" className={LOGO_CLASS}>
+      <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z" />
+      <path d="M4 7.5 12 12l8-4.5M12 12v9" />
+    </svg>
   );
 }
 
@@ -81,18 +77,18 @@ export default function Home() {
           {/* The projects always start on their own line */}
           <br />
           <a href="https://thepromptjourney.com" target="_blank" rel="noopener noreferrer" className="group">
-            {/* Keeps each icon and its full name on one line. Only the name changes color on hover. */}
-            <span className="whitespace-nowrap">
-              <PromptJourneyIcon />
-              <span className={NAME_CLASS}>Prompt Journey</span>
+            {/* Keeps each logo and its full name on one line, and both change color on hover */}
+            <span className={`whitespace-nowrap ${NAME_CLASS}`}>
+              <PromptJourneyLogo />
+              Prompt Journey
             </span>
           </a>{" "}
           and{" "}
           {/* No destination yet: behaves like the Prompt Journey link but goes nowhere when clicked */}
           <a href="#" onClick={(e) => e.preventDefault()} className="group">
-            <span className="whitespace-nowrap">
-              <CargoIcon />
-              <span className={NAME_CLASS}>Cargo</span>
+            <span className={`whitespace-nowrap ${NAME_CLASS}`}>
+              <CargoLogo />
+              Cargo
             </span>
           </a>
         </motion.h1>
