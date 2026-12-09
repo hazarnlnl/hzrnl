@@ -73,17 +73,21 @@ export default function Home() {
             lost between the idea and what ships.
           </p>
           <div>
-            <p>Clients include</p>
+            <p className="text-[#8c8c8c]">Clients include</p>
             <ul className="mt-4">
               {CLIENTS.map(({ name, href }) => (
                 <li key={name}>
                   {href ? (
-                    <a href={href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition-opacity duration-150 hover:opacity-50"
+                    >
                       {name}
                     </a>
                   ) : (
-                    // No site to link, but styled the same as the others
-                    <span className={LINK_CLASS}>{name}</span>
+                    name
                   )}
                 </li>
               ))}
