@@ -95,7 +95,7 @@ export default function Home() {
         >
           <p>Hey, I’m Hazar, a design founder.</p>
           <p>
-            Currently building{" "}
+            Co-founder of{" "}
             <a
               href="https://thepromptjourney.com"
               target="_blank"
