@@ -71,19 +71,19 @@ export default function Home() {
 
         <motion.h1
           variants={itemVariants}
-          className="max-w-[640px] text-center text-[32px] leading-[1.35] tracking-[-0.02em] text-balance"
+          className="max-w-[640px] text-center text-[24px] leading-[1.1] sm:text-[32px] tracking-[-0.04em]"
         >
-          Design founder currently building
-          {/* The projects always start on their own line */}
-          <br />
+          {/* Three lines: who, what, which */}
+          <span className="block">Design founder</span>
+          <span className="block">currently building</span>
           <a href="https://thepromptjourney.com" target="_blank" rel="noopener noreferrer" className="group">
             {/* Keeps each logo and its full name on one line, and both change color on hover */}
             <span className={`whitespace-nowrap ${NAME_CLASS}`}>
               <PromptJourneyLogo />
               Prompt Journey
             </span>
-          </a>{" "}
-          and{" "}
+          </a>
+          ,{" "}
           {/* No destination yet: behaves like the Prompt Journey link but goes nowhere when clicked */}
           <a href="#" onClick={(e) => e.preventDefault()} className="group">
             <span className={`whitespace-nowrap ${NAME_CLASS}`}>
