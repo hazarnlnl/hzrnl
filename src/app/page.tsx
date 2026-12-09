@@ -82,7 +82,8 @@ export default function Home() {
                       {name}
                     </a>
                   ) : (
-                    name
+                    // No site to link, but styled the same as the others
+                    <span className={LINK_CLASS}>{name}</span>
                   )}
                 </li>
               ))}
