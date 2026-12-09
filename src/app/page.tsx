@@ -29,6 +29,13 @@ const CLIENTS: { name: string; href?: string }[] = [
   { name: "Trove", href: "https://trove.is/" },
 ];
 
+// Ways to reach me, shown in a row under the clients
+const CONTACT_LINKS = [
+  { label: "Contact", href: "https://t.me/hzrnl" },
+  { label: "X", href: "https://x.com/hazarnlnl" },
+  { label: "Mail", href: "mailto:hazarnl.garden@gmail.com" },
+];
+
 // Links in the text: lighter grey, black on hover
 const LINK_CLASS = "text-[#8c8c8c] transition-colors duration-150 hover:text-black";
 
@@ -93,6 +100,19 @@ export default function Home() {
               ))}
             </ul>
           </div>
+          <nav aria-label="Contact" className="flex gap-4">
+            {CONTACT_LINKS.map(({ label, href }) => (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith("mailto:") ? undefined : "_blank"}
+                rel="noopener noreferrer"
+                className="transition-opacity duration-150 hover:opacity-50"
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
         </motion.main>
       </motion.div>
 
