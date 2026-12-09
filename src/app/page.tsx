@@ -58,7 +58,7 @@ export default function Home() {
 
         <motion.h1
           variants={itemVariants}
-          className="max-w-[640px] text-center text-[24px] leading-[1.4] tracking-[-0.04em] text-balance sm:text-[32px] sm:leading-[44px]"
+          className="max-w-[640px] text-center text-[24px] leading-[1.4] tracking-[-0.04em] text-balance"
         >
           Design founder building{" "}
           <a href="https://thepromptjourney.com" target="_blank" rel="noopener noreferrer" className="group">
@@ -67,8 +67,7 @@ export default function Home() {
               <PromptJourneyIcon />
               <span className={NAME_CLASS}>Prompt Journey</span>
             </span>
-          </a>{" "}
-          and Cargo <span className="text-[#bbb]">(soon)</span>
+          </a>
         </motion.h1>
       </motion.div>
 
