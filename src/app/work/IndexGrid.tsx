@@ -143,12 +143,59 @@ export default function IndexGrid({ light = false }: IndexGridProps) {
   const { shown, reveal } = useRevealQueue();
   usePreloadZoomed();
   const openItem = open ? items[open.index] : null;
+  const viewer = useRef<HTMLDivElement>(null);
+  // Once you scroll away from the picture you opened, it no longer flies back into the grid
+  const [detached, setDetached] = useState(false);
+  // How many times the full list is repeated in the viewer; grows as you near the end
+  const [rounds, setRounds] = useState(2);
+
+  const openAt = (next: Open) => {
+    setDetached(false);
+    setRounds(2);
+    setOpen(next);
+  };
 
   const close = useCallback(() => {
     if (!open) return;
-    setReturning(items[open.index].src);
+    if (detached) {
+      // Find the picture nearest the middle of the screen and show its tile once the viewer fades
+      const middle = window.innerHeight / 2;
+      let nearest: number | null = null;
+      let best = Infinity;
+      viewer.current?.querySelectorAll<HTMLElement>("[data-index]").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const d = Math.abs(r.top + r.height / 2 - middle);
+        if (d < best) {
+          best = d;
+          nearest = Number(el.dataset.index);
+        }
+      });
+      if (nearest !== null) {
+        const src = items[nearest].src;
+        requestAnimationFrame(() =>
+          document.querySelector(`[data-tile="${CSS.escape(src)}"]`)?.scrollIntoView({ block: "center" }),
+        );
+      }
+    } else {
+      setReturning(items[open.index].src);
+    }
     setOpen(null);
-  }, [open]);
+  }, [open, detached]);
+
+  // Add another round of pictures whenever the end comes within a couple of screens
+  const sentinel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!open || !el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setRounds((r) => r + 1);
+      },
+      { root: viewer.current, rootMargin: "200% 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [open, rounds]);
 
   // Esc closes, and the page can't scroll while zoomed in
   useEffect(() => {
@@ -178,9 +225,10 @@ export default function IndexGrid({ light = false }: IndexGridProps) {
                   <motion.button
                     key={item.src}
                     layoutId={id}
+                    data-tile={id}
                     type="button"
                     onClick={(e) =>
-                      setOpen({ index, thumb: e.currentTarget.querySelector("img")?.currentSrc })
+                      openAt({ index, thumb: e.currentTarget.querySelector("img")?.currentSrc })
                     }
                     onLayoutAnimationComplete={() => setReturning((r) => (r === id ? null : r))}
                     initial={{ opacity: 0, y: 24 }}
@@ -225,24 +273,60 @@ export default function IndexGrid({ light = false }: IndexGridProps) {
           {open && openItem && (
             <div
               key="zoomed"
+              ref={viewer}
               role="dialog"
               aria-modal="true"
               aria-label={openItem.alt}
               onClick={close}
-              className="fixed inset-0 z-[55] flex cursor-default items-center justify-center p-4"
+              onScroll={(e) => {
+                if (!detached && e.currentTarget.scrollTop > 40) setDetached(true);
+              }}
+              className="fixed inset-0 z-[55] cursor-default overflow-y-auto overscroll-contain"
             >
-              <motion.div
-                layoutId={openItem.src}
-                transition={{ layout: ZOOM }}
-                className="overflow-hidden bg-cover"
-                style={{
-                  backgroundImage: open.thumb ? `url("${open.thumb}")` : undefined,
-                  aspectRatio: `${openItem.width} / ${openItem.height}`,
-                  width: `min(92vw, calc(88svh * ${openItem.width / openItem.height}))`,
-                }}
-              >
-                <Media item={openItem} sizes={ZOOM_SIZES} priority decoding="sync" />
-              </motion.div>
+              {/* Every picture from the clicked one onward, repeated round after round */}
+              <div className="flex flex-col items-center gap-4 px-4 pb-4">
+                {Array.from({ length: rounds * items.length }, (_, n) => {
+                  const index = (open.index + n) % items.length;
+                  const item = items[index];
+                  const first = n === 0;
+                  const style = {
+                    aspectRatio: `${item.width} / ${item.height}`,
+                    width: `min(92vw, calc(88svh * ${item.width / item.height}))`,
+                    // The opened picture starts in the middle of the screen
+                    marginTop: first
+                      ? `calc((100svh - min(calc(92vw * ${item.height / item.width}), 88svh)) / 2)`
+                      : undefined,
+                    backgroundImage: first && open.thumb ? `url("${open.thumb}")` : undefined,
+                  };
+                  // The opened picture zooms out of its tile. After you scroll away it is
+                  // remounted without the link, so closing never flies it back from off-screen.
+                  if (first && !detached) {
+                    return (
+                      <motion.div
+                        key="opened"
+                        data-index={index}
+                        layoutId={item.src}
+                        transition={{ layout: ZOOM }}
+                        className="shrink-0 overflow-hidden bg-cover"
+                        style={style}
+                      >
+                        <Media item={item} sizes={ZOOM_SIZES} priority decoding="sync" />
+                      </motion.div>
+                    );
+                  }
+                  return (
+                    <div
+                      key={first ? "opened-detached" : n}
+                      data-index={index}
+                      className={`shrink-0 overflow-hidden bg-cover ${light ? "bg-[#f4f4f4]" : "bg-[#1c1c1c]"}`}
+                      style={style}
+                    >
+                      <Media item={item} sizes={ZOOM_SIZES} />
+                    </div>
+                  );
+                })}
+                <div ref={sentinel} aria-hidden className="h-px w-full" />
+              </div>
             </div>
           )}
         </AnimatePresence>
