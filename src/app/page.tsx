@@ -89,7 +89,7 @@ export default function Home() {
           and{" "}
           <span className="whitespace-nowrap">
             <CargoIcon />
-            Cargo <span className="text-[#bbb]">(soon)</span>
+            Cargo
           </span>
         </motion.h1>
       </motion.div>
