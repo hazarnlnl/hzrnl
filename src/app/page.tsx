@@ -21,18 +21,34 @@ const itemVariants: Variants = {
 
 const NAME_CLASS = "transition-opacity duration-150 group-hover:opacity-50";
 
-// The silver Prompt Journey app icon, sized to the text around it. Tilts when its link is hovered.
+// An app icon sized to the text around it. Tilts when its link is hovered.
+const APP_ICON_CLASS =
+  "relative -top-[0.06em] -my-[0.2em] mr-[0.24em] inline-flex size-[1.2em] items-center justify-center rounded-[25%] align-middle transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-10 motion-reduce:transition-none";
+
+// The silver Prompt Journey app icon
 function PromptJourneyIcon() {
   return (
     <span
       aria-hidden
-      className="relative -top-[0.06em] -my-[0.2em] mr-[0.24em] inline-flex size-[1.2em] items-center justify-center rounded-[25%] align-middle transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-10 motion-reduce:transition-none shadow-[inset_0_0_0.5px_0.5px_rgb(214_214_214/0.5)]"
+      className={`${APP_ICON_CLASS} shadow-[inset_0_0_0.5px_0.5px_rgb(214_214_214/0.5)]`}
       style={{
         backgroundImage:
           "linear-gradient(136.67deg, #f3f3f3 2.6%, #e7e8ee 27.1%, #c2c5d5 46.2%, #babcca 59.6%, #e7e8ee 85.5%, #f3f3f3 97%)",
       }}
     >
       <Image src="/prompt-journey-mark.svg" alt="" width={77} height={78} loading="eager" unoptimized className="h-auto w-[53.5%]" />
+    </span>
+  );
+}
+
+// Placeholder Cargo icon until the real logo exists: a dark tile with a simple box mark
+function CargoIcon() {
+  return (
+    <span aria-hidden className={`${APP_ICON_CLASS} bg-gradient-to-br from-[#3a3a3a] to-[#1a1a1a]`}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f2f2f2" strokeWidth="2" strokeLinejoin="round" className="w-[55%]">
+        <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z" />
+        <path d="M4 7.5 12 12l8-4.5M12 12v9" />
+      </svg>
     </span>
   );
 }
@@ -60,14 +76,21 @@ export default function Home() {
           variants={itemVariants}
           className="max-w-[640px] text-center text-[24px] leading-[1.4] tracking-[-0.04em] text-balance"
         >
-          Design founder currently building{" "}
+          Design founder currently building
+          {/* The projects always start on their own line */}
+          <br />
           <a href="https://thepromptjourney.com" target="_blank" rel="noopener noreferrer" className="group">
-            {/* Keeps the icon and the full name on one line. Only the name fades on hover. */}
+            {/* Keeps each icon and its full name on one line. Only the name fades on hover. */}
             <span className="whitespace-nowrap">
               <PromptJourneyIcon />
               <span className={NAME_CLASS}>Prompt Journey</span>
             </span>
-          </a>
+          </a>{" "}
+          and{" "}
+          <span className="whitespace-nowrap">
+            <CargoIcon />
+            Cargo <span className="text-[#bbb]">(soon)</span>
+          </span>
         </motion.h1>
       </motion.div>
 
