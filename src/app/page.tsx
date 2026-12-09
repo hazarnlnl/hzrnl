@@ -71,7 +71,7 @@ export default function Home() {
 
         <motion.h1
           variants={itemVariants}
-          className="max-w-[640px] text-center text-[20px] leading-[1.4] tracking-[-0.04em] text-balance"
+          className="max-w-[640px] text-center text-[32px] leading-[1.35] tracking-[-0.02em] text-balance"
         >
           Design founder currently building
           {/* The projects always start on their own line */}
