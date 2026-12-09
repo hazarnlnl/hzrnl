@@ -22,9 +22,9 @@ const itemVariants: Variants = {
 // Project names sit lighter than the headline and turn black on hover
 const NAME_CLASS = "text-[#8c8c8c] transition-colors duration-150 group-hover:text-black";
 
-// An app icon sized to the text around it. Tilts when its link is hovered.
+// An app icon a bit taller than the text. Negative margins keep it from pushing the lines apart.
 const APP_ICON_CLASS =
-  "relative -top-[0.06em] -my-[0.2em] mr-[0.24em] inline-flex size-[1.2em] items-center justify-center rounded-[25%] align-middle transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-10 motion-reduce:transition-none";
+  "relative -top-[0.06em] -my-[0.3em] mr-[0.3em] inline-flex size-[1.45em] items-center justify-center rounded-[25%] align-middle";
 
 // The silver Prompt Journey app icon
 function PromptJourneyIcon() {
