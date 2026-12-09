@@ -62,12 +62,11 @@ export default function Home() {
         >
           Design founder building{" "}
           <a href="https://thepromptjourney.com" target="_blank" rel="noopener noreferrer" className="group">
-            {/* Keeps the icon on the same line as the name. Only the name fades on hover. */}
+            {/* Keeps the icon and the full name on one line. Only the name fades on hover. */}
             <span className="whitespace-nowrap">
               <PromptJourneyIcon />
-              <span className={NAME_CLASS}>Prompt</span>
-            </span>{" "}
-            <span className={NAME_CLASS}>Journey</span>
+              <span className={NAME_CLASS}>Prompt Journey</span>
+            </span>
           </a>{" "}
           and Cargo <span className="text-[#bbb]">(soon)</span>
         </motion.h1>
