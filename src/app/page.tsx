@@ -18,14 +18,19 @@ const itemVariants: Variants = {
   visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.5, ease: EASE_OUT } },
 };
 
-// One paragraph per entry
-const ABOUT = [
-  "Hey, I’m Hazar, a design founder.",
-  "I design brands, products and websites with startup founders who don’t wait around. I work close to the people building the thing, and I care about the details you feel before you notice.",
-  "I make my own products too: Prompt Journey now, Cargo soon.",
-  "Away from design, I’m travelling the world and making music. Both find their way back into the work.",
-  "Projects start at $6K",
+// Add an href to link a client's site
+const CLIENTS: { name: string; href?: string }[] = [
+  { name: "Flowla" },
+  { name: "Talentgrid" },
+  { name: "Jotform" },
+  { name: "Dpark", href: "https://itsdpark.com/" },
+  { name: "Polify" },
+  { name: "Graphisoft" },
+  { name: "Trove", href: "https://trove.is/" },
 ];
+
+// Links in the text: lighter grey, black on hover
+const LINK_CLASS = "text-[#8c8c8c] transition-colors duration-150 hover:text-black";
 
 // How far you scroll before the button slides away
 const HIDE_AFTER_PX = 40;
@@ -50,9 +55,39 @@ export default function Home() {
           variants={itemVariants}
           className="flex max-w-[395px] flex-col gap-4 text-[13px] leading-[16px] tracking-[-0.04em]"
         >
-          {ABOUT.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+          <p>Hey, I’m Hazar, a design founder.</p>
+          <p>
+            Currently building{" "}
+            <a
+              href="https://thepromptjourney.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={LINK_CLASS}
+            >
+              Prompt Journey
+            </a>
+            .
+          </p>
+          <p>
+            What I do best is take a product from the first design draft all the way to building it, so nothing gets
+            lost between the idea and what ships.
+          </p>
+          <div>
+            <p>Clients include</p>
+            <ul className="mt-4">
+              {CLIENTS.map(({ name, href }) => (
+                <li key={name}>
+                  {href ? (
+                    <a href={href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+                      {name}
+                    </a>
+                  ) : (
+                    name
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         </motion.main>
       </motion.div>
 
