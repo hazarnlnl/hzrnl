@@ -1,15 +1,15 @@
 [
   {
-    "src": "tab-bar-add-button.mp4",
-    "width": 3040,
-    "height": 2160,
-    "alt": "Tab bar with add button"
-  },
-  {
     "src": "marathon-training.webp",
     "width": 1960,
     "height": 2384,
     "alt": "Marathon training app"
+  },
+  {
+    "src": "text-highlight.mp4",
+    "width": 720,
+    "height": 764,
+    "alt": "Highlighting text in an article"
   },
   {
     "src": "new-interface-music.webp",
@@ -18,10 +18,10 @@
     "alt": "The New Interface Music cover"
   },
   {
-    "src": "text-highlight.mp4",
-    "width": 720,
-    "height": 764,
-    "alt": "Highlighting text in an article"
+    "src": "service-tags.mp4",
+    "width": 1080,
+    "height": 1080,
+    "alt": "Service tags"
   },
   {
     "src": "ttt-logo.webp",
@@ -34,12 +34,6 @@
     "width": 2400,
     "height": 2400,
     "alt": "Golden Sunset image app"
-  },
-  {
-    "src": "service-tags.mp4",
-    "width": 1080,
-    "height": 1080,
-    "alt": "Service tags"
   },
   {
     "src": "photo-compare-slider.mp4",
@@ -60,10 +54,10 @@
     "alt": "App icon on a phone"
   },
   {
-    "src": "deep-space-website.mp4",
-    "width": 2876,
+    "src": "tab-bar-add-button.mp4",
+    "width": 3040,
     "height": 2160,
-    "alt": "Deep space website"
+    "alt": "Tab bar with add button"
   },
   {
     "src": "writing-doc.webp",
@@ -72,16 +66,16 @@
     "alt": "Writing document"
   },
   {
-    "src": "boarding-pass.mp4",
-    "width": 2156,
-    "height": 2160,
-    "alt": "Boarding pass app"
-  },
-  {
     "src": "habit-tracker.webp",
     "width": 2384,
     "height": 2383,
     "alt": "Habit tracker app"
+  },
+  {
+    "src": "deep-space-website.mp4",
+    "width": 2876,
+    "height": 2160,
+    "alt": "Deep space website"
   },
   {
     "src": "team-chat.webp",
@@ -90,16 +84,22 @@
     "alt": "Team chat app"
   },
   {
-    "src": "ai-interface-components.mp4",
-    "width": 3000,
-    "height": 1790,
-    "alt": "AI interface components"
-  },
-  {
     "src": "shopping-app.webp",
     "width": 2384,
     "height": 2184,
     "alt": "Shopping app"
+  },
+  {
+    "src": "boarding-pass.mp4",
+    "width": 2156,
+    "height": 2160,
+    "alt": "Boarding pass app"
+  },
+  {
+    "src": "ai-interface-components.mp4",
+    "width": 3000,
+    "height": 1790,
+    "alt": "AI interface components"
   },
   {
     "src": "scr-logo.webp",
