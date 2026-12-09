@@ -28,6 +28,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        {/* Visitors analytics: loads on every page, tag kept exactly as Visitors provides it */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="https://cdn.visitors.now/v.js" data-token="9755ebc1-5c0a-4a3c-ac88-8ca6ba8a3b89"></script>
+      </head>
       <body className={`${inter.className} ${inter.variable} antialiased`}>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-VG4ENNGKSP"
