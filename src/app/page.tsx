@@ -19,7 +19,8 @@ const itemVariants: Variants = {
   visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.5, ease: EASE_OUT } },
 };
 
-const NAME_CLASS = "transition-opacity duration-150 group-hover:opacity-50";
+// Project names sit lighter than the headline and turn black on hover
+const NAME_CLASS = "text-[#8c8c8c] transition-colors duration-150 group-hover:text-black";
 
 // An app icon sized to the text around it. Tilts when its link is hovered.
 const APP_ICON_CLASS =
@@ -80,7 +81,7 @@ export default function Home() {
           {/* The projects always start on their own line */}
           <br />
           <a href="https://thepromptjourney.com" target="_blank" rel="noopener noreferrer" className="group">
-            {/* Keeps each icon and its full name on one line. Only the name fades on hover. */}
+            {/* Keeps each icon and its full name on one line. Only the name changes color on hover. */}
             <span className="whitespace-nowrap">
               <PromptJourneyIcon />
               <span className={NAME_CLASS}>Prompt Journey</span>
