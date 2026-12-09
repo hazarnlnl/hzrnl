@@ -82,8 +82,7 @@ export default function Home() {
               <PromptJourneyLogo />
               Prompt Journey
             </span>
-          </a>
-          ,{" "}
+          </a>{" "}
           {/* No destination yet: behaves like the Prompt Journey link but goes nowhere when clicked */}
           <a href="#" onClick={(e) => e.preventDefault()} className="group">
             <span className={`whitespace-nowrap ${NAME_CLASS}`}>
