@@ -66,9 +66,6 @@ function CopyEmail() {
   );
 }
 
-// Links in the text: lighter grey, black on hover
-const LINK_CLASS = "text-[#8c8c8c] transition-colors duration-150 hover:text-black";
-
 // How far you scroll before the button slides away
 const HIDE_AFTER_PX = 40;
 
@@ -99,7 +96,7 @@ export default function Home() {
               href="https://thepromptjourney.com"
               target="_blank"
               rel="noopener noreferrer"
-              className={LINK_CLASS}
+              className="transition-opacity duration-150 hover:opacity-50"
             >
               Prompt Journey
             </a>
