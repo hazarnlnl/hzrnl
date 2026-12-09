@@ -281,10 +281,11 @@ export default function IndexGrid({ light = false }: IndexGridProps) {
               onScroll={(e) => {
                 if (!detached && e.currentTarget.scrollTop > 40) setDetached(true);
               }}
-              className="fixed inset-0 z-[55] cursor-default overflow-y-auto overscroll-contain"
+              className="fixed inset-0 z-[55] cursor-default snap-y snap-mandatory overflow-y-auto overscroll-contain"
             >
-              {/* Every picture from the clicked one onward, repeated round after round */}
-              <div className="flex flex-col items-center gap-4 px-4 pb-4">
+              {/* Every picture from the clicked one onward, repeated round after round.
+                  Each fills one screen and the scroll stops on every one, like a feed. */}
+              <div className="flex flex-col">
                 {Array.from({ length: rounds * items.length }, (_, n) => {
                   const index = (open.index + n) % items.length;
                   const item = items[index];
@@ -292,36 +293,35 @@ export default function IndexGrid({ light = false }: IndexGridProps) {
                   const style = {
                     aspectRatio: `${item.width} / ${item.height}`,
                     width: `min(92vw, calc(88svh * ${item.width / item.height}))`,
-                    // The opened picture starts in the middle of the screen
-                    marginTop: first
-                      ? `calc((100svh - min(calc(92vw * ${item.height / item.width}), 88svh)) / 2)`
-                      : undefined,
                     backgroundImage: first && open.thumb ? `url("${open.thumb}")` : undefined,
                   };
                   // The opened picture zooms out of its tile. After you scroll away it is
                   // remounted without the link, so closing never flies it back from off-screen.
+                  const slide = "flex h-svh shrink-0 snap-center snap-always items-center justify-center px-4";
                   if (first && !detached) {
                     return (
-                      <motion.div
-                        key="opened"
-                        data-index={index}
-                        layoutId={item.src}
-                        transition={{ layout: ZOOM }}
-                        className="shrink-0 overflow-hidden bg-cover"
-                        style={style}
-                      >
-                        <Media item={item} sizes={ZOOM_SIZES} priority decoding="sync" />
-                      </motion.div>
+                      <div key="opened" className={slide}>
+                        <motion.div
+                          data-index={index}
+                          layoutId={item.src}
+                          transition={{ layout: ZOOM }}
+                          className="shrink-0 overflow-hidden bg-cover"
+                          style={style}
+                        >
+                          <Media item={item} sizes={ZOOM_SIZES} priority decoding="sync" />
+                        </motion.div>
+                      </div>
                     );
                   }
                   return (
-                    <div
-                      key={first ? "opened-detached" : n}
-                      data-index={index}
-                      className={`shrink-0 overflow-hidden bg-cover ${light ? "bg-[#f4f4f4]" : "bg-[#1c1c1c]"}`}
-                      style={style}
-                    >
-                      <Media item={item} sizes={ZOOM_SIZES} />
+                    <div key={first ? "opened-detached" : n} className={slide}>
+                      <div
+                        data-index={index}
+                        className={`shrink-0 overflow-hidden bg-cover ${light ? "bg-[#f4f4f4]" : "bg-[#1c1c1c]"}`}
+                        style={style}
+                      >
+                        <Media item={item} sizes={ZOOM_SIZES} />
+                      </div>
                     </div>
                   );
                 })}
