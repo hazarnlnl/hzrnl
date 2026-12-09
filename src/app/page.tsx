@@ -87,10 +87,13 @@ export default function Home() {
             </span>
           </a>{" "}
           and{" "}
-          <span className="whitespace-nowrap">
-            <CargoIcon />
-            Cargo
-          </span>
+          {/* No destination yet: behaves like the Prompt Journey link but goes nowhere when clicked */}
+          <a href="#" onClick={(e) => e.preventDefault()} className="group">
+            <span className="whitespace-nowrap">
+              <CargoIcon />
+              <span className={NAME_CLASS}>Cargo</span>
+            </span>
+          </a>
         </motion.h1>
       </motion.div>
 
