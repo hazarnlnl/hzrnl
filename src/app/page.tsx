@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { MotionConfig, motion, useMotionValueEvent, useScroll, type Variants } from "framer-motion";
 import Header from "./Header";
 import IndexGrid from "./work/IndexGrid";
@@ -100,19 +100,22 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <nav aria-label="Contact" className="flex gap-4">
-            {CONTACT_LINKS.map(({ label, href }) => (
-              <a
-                key={label}
-                href={href}
-                target={href.startsWith("mailto:") ? undefined : "_blank"}
-                rel="noopener noreferrer"
-                className="transition-opacity duration-150 hover:opacity-50"
-              >
-                {label}
-              </a>
+          {/* One sentence: Contact, X, Mail */}
+          <p>
+            {CONTACT_LINKS.map(({ label, href }, i) => (
+              <Fragment key={label}>
+                {i > 0 && ", "}
+                <a
+                  href={href}
+                  target={href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel="noopener noreferrer"
+                  className="transition-opacity duration-150 hover:opacity-50"
+                >
+                  {label}
+                </a>
+              </Fragment>
             ))}
-          </nav>
+          </p>
         </motion.main>
       </motion.div>
 
