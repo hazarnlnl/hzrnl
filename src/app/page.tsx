@@ -25,7 +25,7 @@ const CLIENTS: { name: string; href?: string }[] = [
   { name: "Jotform" },
   { name: "Dpark", href: "https://itsdpark.com/" },
   { name: "Polify", href: "https://www.polify.xyz/" },
-  { name: "Graphisoft" },
+  { name: "Graphisoft", href: "https://www.graphisoft.com/" },
   { name: "Trove", href: "https://trove.is/" },
 ];
 
