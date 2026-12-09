@@ -107,8 +107,8 @@ export default function Home() {
             .
           </p>
           <p>
-            I’m at my best at the very start: turning a rough idea into a first version people can actually use,
-            fast. Then I stay on to design and build it into the real product.
+            I turn rough ideas into first versions people can actually use, fast. Then I stay on to design and build
+            them into the real product.
           </p>
           <div>
             <p className="text-[#8c8c8c]">Clients include</p>
