@@ -21,7 +21,6 @@ const itemVariants: Variants = {
 // Add an href to link a client's site
 const CLIENTS: { name: string; href?: string }[] = [
   { name: "Flowla", href: "https://flowla.com/" },
-  { name: "Talentgrid" },
   { name: "Jotform", href: "https://www.jotform.com/" },
   { name: "Dpark", href: "https://itsdpark.com/" },
   { name: "Polify", href: "https://www.polify.xyz/" },
