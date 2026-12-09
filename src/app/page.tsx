@@ -40,16 +40,6 @@ function PromptJourneyLogo() {
   );
 }
 
-// Placeholder Cargo logo until the real one exists: a simple box outline
-function CargoLogo() {
-  return (
-    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.75" strokeLinejoin="round" className={LOGO_CLASS}>
-      <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z" />
-      <path d="M4 7.5 12 12l8-4.5M12 12v9" />
-    </svg>
-  );
-}
-
 // How far you scroll before the button slides away
 const HIDE_AFTER_PX = 40;
 
@@ -73,22 +63,14 @@ export default function Home() {
           variants={itemVariants}
           className="max-w-[640px] text-center text-[32px] leading-[1.1] tracking-[-0.04em]"
         >
-          {/* One line each: who, what, then each project */}
+          {/* One line each: who, what, then the project */}
           <span className="block">Design founder</span>
           <span className="block">currently building</span>
           <a href="https://thepromptjourney.com" target="_blank" rel="noopener noreferrer" className="group">
-            {/* Keeps each logo and its full name on one line, and both change color on hover */}
+            {/* Keeps the logo and its full name on one line, and both change color on hover */}
             <span className={`whitespace-nowrap ${NAME_CLASS}`}>
               <PromptJourneyLogo />
               Prompt Journey
-            </span>
-          </a>
-          <br />
-          {/* No destination yet: behaves like the Prompt Journey link but goes nowhere when clicked */}
-          <a href="#" onClick={(e) => e.preventDefault()} className="group">
-            <span className={`whitespace-nowrap ${NAME_CLASS}`}>
-              <CargoLogo />
-              Cargo
             </span>
           </a>
         </motion.h1>
