@@ -76,12 +76,12 @@ export default function Home() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* Equal outer rows keep the text in the exact center of the screen */}
+      {/* A shorter top row lifts the text a little above the center of the screen */}
       <motion.div
         variants={pageVariants}
         initial="hidden"
         animate="visible"
-        className="grid min-h-svh grid-rows-[1fr_auto_1fr] justify-items-center gap-y-8 bg-white px-4 font-semibold text-[#262626]"
+        className="grid min-h-svh grid-rows-[2fr_auto_3fr] justify-items-center gap-y-8 bg-white px-4 font-semibold text-[#262626]"
       >
         <Header />
 
