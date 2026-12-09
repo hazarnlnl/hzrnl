@@ -22,7 +22,7 @@ const itemVariants: Variants = {
 const NAME_CLASS = "text-[#8c8c8c] transition-colors duration-150 group-hover:text-black";
 
 // A flat logo drawn in the text color, so it turns black with the name on hover
-const LOGO_CLASS = "relative -top-[0.08em] mr-[0.28em] inline-block size-[0.95em] align-middle";
+const LOGO_CLASS = "relative -top-[0.08em] mr-[0.28em] inline-block size-[0.75em] align-middle";
 
 // Prompt Journey mark, painted with the current text color through a mask
 function PromptJourneyLogo() {
