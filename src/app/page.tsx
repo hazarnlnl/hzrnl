@@ -60,7 +60,7 @@ export default function Home() {
           variants={itemVariants}
           className="max-w-[640px] text-center text-[24px] leading-[1.4] tracking-[-0.04em] text-balance"
         >
-          Design founder building{" "}
+          Design founder currently building{" "}
           <a href="https://thepromptjourney.com" target="_blank" rel="noopener noreferrer" className="group">
             {/* Keeps the icon and the full name on one line. Only the name fades on hover. */}
             <span className="whitespace-nowrap">
