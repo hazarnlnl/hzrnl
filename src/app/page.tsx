@@ -22,7 +22,7 @@ const itemVariants: Variants = {
 const CLIENTS: { name: string; href?: string }[] = [
   { name: "Flowla", href: "https://flowla.com/" },
   { name: "Talentgrid" },
-  { name: "Jotform" },
+  { name: "Jotform", href: "https://www.jotform.com/" },
   { name: "Dpark", href: "https://itsdpark.com/" },
   { name: "Polify", href: "https://www.polify.xyz/" },
   { name: "Graphisoft", href: "https://www.graphisoft.com/" },
