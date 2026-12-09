@@ -61,9 +61,10 @@ export default function Home() {
 
         <motion.h1
           variants={itemVariants}
-          className="max-w-[320px] text-center text-[32px] leading-[1.1] tracking-[-0.04em] text-balance"
+          className="max-w-[640px] text-center text-[32px] leading-[1.1] tracking-[-0.04em] text-balance"
         >
-          Design founder currently building{" "}
+          Design founder currently building
+          <br />
           <a href="https://thepromptjourney.com" target="_blank" rel="noopener noreferrer" className="group">
             {/* Keeps the logo and its full name on one line, and both change color on hover */}
             <span className={`whitespace-nowrap ${NAME_CLASS}`}>
