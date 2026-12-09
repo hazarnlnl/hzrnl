@@ -29,12 +29,43 @@ const CLIENTS: { name: string; href?: string }[] = [
   { name: "Trove", href: "https://trove.is/" },
 ];
 
-// Ways to reach me, shown in a row under the clients
+// Ways to reach me, shown as one sentence under the clients
 const CONTACT_LINKS = [
   { label: "Contact", href: "https://t.me/hzrnl" },
   { label: "X", href: "https://x.com/hazarnlnl" },
-  { label: "Mail", href: "mailto:hazarnl.garden@gmail.com" },
 ];
+const EMAIL = "hazarnl.garden@gmail.com";
+
+// "Mail" copies the address and says so for a moment, so it works without a mail app
+function CopyEmail() {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch {
+      // Older browsers: copy through a hidden field
+      const field = document.createElement("textarea");
+      field.value = EMAIL;
+      document.body.append(field);
+      field.select();
+      document.execCommand("copy");
+      field.remove();
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-label={copied ? "Email address copied" : `Copy email address ${EMAIL}`}
+      aria-live="polite"
+      className="cursor-pointer transition-opacity duration-150 hover:opacity-50"
+    >
+      {copied ? "Copied" : "Mail"}
+    </button>
+  );
+}
 
 // Links in the text: lighter grey, black on hover
 const LINK_CLASS = "text-[#8c8c8c] transition-colors duration-150 hover:text-black";
@@ -102,19 +133,20 @@ export default function Home() {
           </div>
           {/* One sentence: Contact, X, Mail */}
           <p>
-            {CONTACT_LINKS.map(({ label, href }, i) => (
+            {CONTACT_LINKS.map(({ label, href }) => (
               <Fragment key={label}>
-                {i > 0 && ", "}
                 <a
                   href={href}
-                  target={href.startsWith("mailto:") ? undefined : "_blank"}
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="transition-opacity duration-150 hover:opacity-50"
                 >
                   {label}
                 </a>
+                {", "}
               </Fragment>
             ))}
+            <CopyEmail />
           </p>
         </motion.main>
       </motion.div>
