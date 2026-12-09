@@ -150,7 +150,7 @@ export default function Home() {
       {/* Scrolls in below the first screen */}
       <IndexGrid light />
 
-      {/* Slides out of the bottom of the page on scroll, and back in at the top */}
+      {/* Lined up with the left edge of the text (395px column). Slides out of the bottom of the page on scroll, and back in at the top */}
       <motion.a
         initial={{ y: 100 }}
         animate={{ y: scrolled ? 100 : 0 }}
@@ -159,7 +159,7 @@ export default function Home() {
         href="https://cal.com/hazarnlnl/intro-with-hazar"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-4 left-1/2 sm:bottom-5 z-40 -translate-x-1/2 rounded-full bg-[#262626] px-4 py-2.5 text-[13px] leading-[18px] font-semibold whitespace-nowrap tracking-[-0.04em] text-[#f1f1f1] transition-colors duration-150 hover:bg-[#3a3a3a]"
+        className="fixed bottom-4 left-[max(1rem,calc(50%-197.5px))] sm:bottom-5 z-40 rounded-full bg-[#262626] px-4 py-2.5 text-[13px] leading-[18px] font-semibold whitespace-nowrap tracking-[-0.04em] text-[#f1f1f1] transition-colors duration-150 hover:bg-[#3a3a3a]"
       >
         Start a project
       </motion.a>
