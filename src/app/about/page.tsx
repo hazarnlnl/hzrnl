@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import * as motion from "framer-motion/client";
+import Link from "next/link";
 import Header from "../Header";
 
 export const metadata: Metadata = { title: "About – Hazar nl" };
@@ -27,6 +28,16 @@ export default function About() {
         {ABOUT.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
+        {/* Back to the homepage, lined up with the text above */}
+        <Link
+          href="/"
+          aria-label="Back to home"
+          className="mt-2 -ml-1 self-start p-1 text-[#8c8c8c] transition-colors duration-150 hover:text-black"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden className="block size-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" />
+          </svg>
+        </Link>
       </motion.main>
     </div>
   );
