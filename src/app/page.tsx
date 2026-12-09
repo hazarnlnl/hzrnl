@@ -57,6 +57,8 @@ function CopyEmail() {
     <button
       type="button"
       onClick={copy}
+      // Counted in Visitors analytics as a custom event
+      data-visitors-event="copy_email"
       aria-label={copied ? "Email address copied" : `Copy email address ${EMAIL}`}
       aria-live="polite"
       className="cursor-pointer transition-opacity duration-150 hover:opacity-50"

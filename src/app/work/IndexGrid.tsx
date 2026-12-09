@@ -226,6 +226,9 @@ export default function IndexGrid({ light = false }: IndexGridProps) {
                     key={item.src}
                     layoutId={id}
                     data-tile={id}
+                    // Counted in Visitors analytics, with which item was opened
+                    data-visitors-event="open_gallery_item"
+                    data-visitors-item={item.alt}
                     type="button"
                     onClick={(e) =>
                       openAt({ index, thumb: e.currentTarget.querySelector("img")?.currentSrc })
