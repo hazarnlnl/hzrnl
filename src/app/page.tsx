@@ -7,7 +7,7 @@ import IndexGrid from "./work/IndexGrid";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
-// The headline fades up on load
+// The text fades up on load
 const pageVariants: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
@@ -18,27 +18,14 @@ const itemVariants: Variants = {
   visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.5, ease: EASE_OUT } },
 };
 
-// Project names sit lighter than the headline and turn black on hover
-const NAME_CLASS = "text-[#8c8c8c] transition-colors duration-150 group-hover:text-black";
-
-// A flat logo drawn in the text color, so it turns black with the name on hover
-const LOGO_CLASS = "relative -top-[0.08em] mr-[0.28em] inline-block size-[0.75em] align-middle";
-
-// Prompt Journey mark, painted with the current text color through a mask
-function PromptJourneyLogo() {
-  return (
-    <span
-      aria-hidden
-      className={`${LOGO_CLASS} bg-current`}
-      style={{
-        maskImage: "url(/prompt-journey-mark.svg)",
-        maskSize: "contain",
-        maskRepeat: "no-repeat",
-        maskPosition: "center",
-      }}
-    />
-  );
-}
+// One paragraph per entry
+const ABOUT = [
+  "Hey, I’m Hazar, a design founder.",
+  "I design brands, products and websites with startup founders who don’t wait around. I work close to the people building the thing, and I care about the details you feel before you notice.",
+  "I make my own products too: Prompt Journey now, Cargo soon.",
+  "Away from design, I’m travelling the world and making music. Both find their way back into the work.",
+  "Projects start at $6K",
+];
 
 // How far you scroll before the button slides away
 const HIDE_AFTER_PX = 40;
@@ -50,7 +37,7 @@ export default function Home() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* Equal outer rows keep the headline in the exact center of the screen */}
+      {/* Equal outer rows keep the text in the exact center of the screen */}
       <motion.div
         variants={pageVariants}
         initial="hidden"
@@ -59,20 +46,14 @@ export default function Home() {
       >
         <Header />
 
-        <motion.h1
+        <motion.main
           variants={itemVariants}
-          className="max-w-[640px] text-center text-[32px] leading-[1.1] tracking-[-0.04em] text-balance"
+          className="flex max-w-[395px] flex-col gap-4 text-[13px] leading-[16px] tracking-[-0.04em]"
         >
-          Design founder currently building
-          <br />
-          <a href="https://thepromptjourney.com" target="_blank" rel="noopener noreferrer" className="group">
-            {/* Keeps the logo and its full name on one line, and both change color on hover */}
-            <span className={`whitespace-nowrap ${NAME_CLASS}`}>
-              <PromptJourneyLogo />
-              Prompt Journey
-            </span>
-          </a>
-        </motion.h1>
+          {ABOUT.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </motion.main>
       </motion.div>
 
       {/* Scrolls in below the first screen */}
