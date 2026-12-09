@@ -106,10 +106,7 @@ export default function Home() {
             </a>
             .
           </p>
-          <p>
-            What I do best is take a product from the first design draft all the way to building it, so nothing gets
-            lost between the idea and what ships.
-          </p>
+          <p>I turn ideas into a first version fast, then build it out.</p>
           <div>
             <p className="text-[#8c8c8c]">Clients include</p>
             <ul className="mt-4">
