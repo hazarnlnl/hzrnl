@@ -12,7 +12,7 @@ type IndexItem = {
   alt: string;
 };
 
-// `light` is the homepage version: white instead of dark
+// `light` is the homepage version: follows the site theme instead of always dark
 type IndexGridProps = { light?: boolean };
 
 const items: IndexItem[] = images.map((item) => ({ ...item, src: `/work/${item.src}` }));
@@ -214,7 +214,7 @@ export default function IndexGrid({ light = false }: IndexGridProps) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className={`p-3 sm:p-5 ${light ? "bg-white" : "min-h-svh bg-[#141414]"}`}>
+      <div className={`p-3 sm:p-5 ${light ? "bg-background" : "min-h-svh bg-[#141414]"}`}>
         {/* On the homepage the grid sits below the fold, so nothing there needs priority */}
         <div className="mx-auto flex max-w-[640px] gap-3">
           {toColumns(items, COLUMNS).map((column, c) => (
@@ -243,7 +243,7 @@ export default function IndexGrid({ light = false }: IndexGridProps) {
                       default: { duration: 0.6, ease: EASE_OUT },
                     }}
                     className={`group relative block w-full cursor-default overflow-hidden ${
-                      light ? "bg-[#f4f4f4]" : "bg-[#1c1c1c]"
+                      light ? "bg-surface" : "bg-[#1c1c1c]"
                     }`}
                     style={{ aspectRatio: `${item.width} / ${item.height}`, zIndex: returning === id ? 60 : 0 }}
                     aria-label={`Open ${item.alt}`}
@@ -267,7 +267,7 @@ export default function IndexGrid({ light = false }: IndexGridProps) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
               onClick={close}
-              className={`fixed inset-0 z-50 cursor-default backdrop-blur-xl ${light ? "bg-white/50" : "bg-black/40"}`}
+              className={`fixed inset-0 z-50 cursor-default backdrop-blur-xl ${light ? "bg-background/50" : "bg-black/40"}`}
             />
           )}
         </AnimatePresence>
@@ -320,7 +320,7 @@ export default function IndexGrid({ light = false }: IndexGridProps) {
                     <div key={first ? "opened-detached" : n} className={slide}>
                       <div
                         data-index={index}
-                        className={`shrink-0 overflow-hidden bg-cover ${light ? "bg-[#f4f4f4]" : "bg-[#1c1c1c]"}`}
+                        className={`shrink-0 overflow-hidden bg-cover ${light ? "bg-surface" : "bg-[#1c1c1c]"}`}
                         style={style}
                       >
                         <Media item={item} sizes={ZOOM_SIZES} />

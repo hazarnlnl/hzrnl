@@ -83,7 +83,7 @@ export default function Home() {
         variants={pageVariants}
         initial="hidden"
         animate="visible"
-        className="grid min-h-svh grid-rows-[2fr_auto_3fr] justify-items-center gap-y-8 bg-white px-4 font-semibold text-[#262626]"
+        className="grid min-h-svh grid-rows-[2fr_auto_3fr] justify-items-center gap-y-8 bg-background px-4 font-semibold text-foreground"
       >
         <Header />
 
@@ -110,7 +110,7 @@ export default function Home() {
           </p>
           <p>Outside of design, I travel the world and make music. Both find their way into the work.</p>
           <div>
-            <p className="text-[#8c8c8c]">Clients include</p>
+            <p className="text-muted">Clients include</p>
             <ul className="mt-4">
               {CLIENTS.map(({ name, href }) => (
                 <li key={name}>
@@ -162,7 +162,7 @@ export default function Home() {
         href="https://cal.com/hazarnlnl/intro-with-hazar"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-4 left-[max(1rem,calc(50%-197.5px))] sm:bottom-5 z-40 rounded-full bg-[#262626] px-4 py-2.5 text-[13px] leading-[18px] font-semibold whitespace-nowrap tracking-[-0.04em] text-[#f1f1f1] transition-colors duration-150 hover:bg-[#3a3a3a]"
+        className="fixed bottom-4 left-[max(1rem,calc(50%-197.5px))] sm:bottom-5 z-40 rounded-full bg-button px-4 py-2.5 text-[13px] leading-[18px] font-semibold whitespace-nowrap tracking-[-0.04em] text-button-text transition-colors duration-150 hover:bg-button-hover"
       >
         Start a project
       </motion.a>
