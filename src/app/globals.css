@@ -50,15 +50,6 @@ html {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Dark mode: tone the gallery's bright whites down to a soft grey so they don't glare.
-   Blacks stay black; everything is scaled, so whites land around #808080 (dark grey). */
-@media (prefers-color-scheme: dark) {
-  .dim-in-dark img,
-  .dim-in-dark video {
-    filter: brightness(0.5);
-  }
-}
-
 /* Terminal mode: clicking the logo on the homepage sets data-mode="terminal" on <html>.
    Thin all-caps green mono with a soft glow, very faint scanlines, and a rare small glitch.
    These selectors outrank the light/dark tokens above, so it looks the same in either system mode. */
