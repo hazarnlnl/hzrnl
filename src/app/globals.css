@@ -58,3 +58,115 @@ html {
     filter: brightness(0.5);
   }
 }
+
+/* Terminal mode: clicking the logo on the homepage sets data-mode="terminal" on <html>.
+   Thin all-caps green mono with a soft glow, very faint scanlines, and a rare small glitch.
+   These selectors outrank the light/dark tokens above, so it looks the same in either system mode. */
+html[data-mode="terminal"] {
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #b4f5d2; /* pale mint */
+  --muted: #5f9a7c;
+  --surface: #0b0c10;
+  --terminal-link: #ff6ec7; /* pink, underlined */
+  --phosphor-glow: 0 0 3px rgba(180, 245, 210, 0.4), 0 0 12px rgba(120, 240, 190, 0.14);
+}
+
+html[data-mode="terminal"] .terminal-copy {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-shadow: var(--phosphor-glow);
+  animation: terminal-glitch 7s steps(1) infinite;
+}
+
+html[data-mode="terminal"] .terminal-logo {
+  filter: drop-shadow(0 0 3px rgba(180, 245, 210, 0.4));
+}
+
+html[data-mode="terminal"] .terminal-button {
+  background: transparent;
+  color: var(--foreground);
+  border: 1px solid rgba(180, 245, 210, 0.5);
+  border-radius: 0;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-shadow: var(--phosphor-glow);
+  padding-block: 9px;
+}
+
+html[data-mode="terminal"] .terminal-button:hover {
+  background: rgba(180, 245, 210, 0.08);
+}
+
+/* Links turn pink and underlined, like a terminal homepage */
+html[data-mode="terminal"] .terminal-copy a,
+html[data-mode="terminal"] .terminal-copy button {
+  color: var(--terminal-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-shadow: 0 0 3px rgba(255, 110, 199, 0.45), 0 0 12px rgba(255, 110, 199, 0.15);
+}
+
+/* Blinking block cursor after the last line, only in terminal mode */
+.terminal-cursor {
+  display: none;
+}
+
+html[data-mode="terminal"] .terminal-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  margin-left: 6px;
+  vertical-align: -2px;
+  background: var(--foreground);
+  opacity: 0.9;
+  animation: terminal-blink 1.1s steps(1) infinite;
+}
+
+/* Scanlines and vignette over the whole screen, kept very faint */
+.terminal-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse 85% 75% at 50% 45%, rgba(150, 110, 255, 0.03), transparent 70%),
+    radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+/* Every 7s the text jumps 1–2px sideways with a faint red/blue split */
+@keyframes terminal-glitch {
+  0%, 93%, 100% {
+    transform: none;
+    text-shadow: var(--phosphor-glow);
+  }
+  94% {
+    transform: translateX(-1.5px);
+    text-shadow: -1.5px 0 rgba(255, 70, 120, 0.45), 1.5px 0 rgba(70, 210, 255, 0.45), 0 0 3px rgba(180, 245, 210, 0.4);
+  }
+  95.5% {
+    transform: translateX(1px) skewX(-2deg);
+    text-shadow: 1px 0 rgba(255, 70, 120, 0.4), -1px 0 rgba(70, 210, 255, 0.4), 0 0 3px rgba(180, 245, 210, 0.4);
+  }
+  97% {
+    transform: none;
+  }
+}
+
+@keyframes terminal-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-mode="terminal"] .terminal-copy,
+  html[data-mode="terminal"] .terminal-cursor {
+    animation: none;
+  }
+}

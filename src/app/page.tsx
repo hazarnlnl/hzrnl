@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { MotionConfig, motion, useMotionValueEvent, useScroll, type Variants } from "framer-motion";
 import Header from "./Header";
 import IndexGrid from "./work/IndexGrid";
@@ -76,6 +76,17 @@ export default function Home() {
   const [scrolled, setScrolled] = useState(false);
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > HIDE_AFTER_PX));
 
+  // Clicking the logo turns the page into a terminal; styles live in globals.css under data-mode="terminal"
+  const [terminal, setTerminal] = useState(false);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (terminal) root.dataset.mode = "terminal";
+    else delete root.dataset.mode;
+    return () => {
+      delete root.dataset.mode;
+    };
+  }, [terminal]);
+
   return (
     <MotionConfig reducedMotion="user">
       {/* A shorter top row lifts the text a little above the center of the screen */}
@@ -85,11 +96,11 @@ export default function Home() {
         animate="visible"
         className="grid min-h-svh grid-rows-[2fr_auto_3fr] justify-items-center gap-y-8 bg-background px-4 font-semibold text-foreground"
       >
-        <Header />
+        <Header terminal={terminal} onToggleTerminal={() => setTerminal((t) => !t)} />
 
         <motion.main
           variants={itemVariants}
-          className="flex max-w-[395px] flex-col gap-4 text-[13px] leading-[16px] tracking-[-0.04em]"
+          className="terminal-copy flex max-w-[395px] flex-col gap-4 text-[13px] leading-[16px] tracking-[-0.04em]"
         >
           <p>Hey, I’m Hazar, a design founder.</p>
           <p>
@@ -146,12 +157,16 @@ export default function Home() {
               </Fragment>
             ))}
             <CopyEmail />
+            <span aria-hidden className="terminal-cursor" />
           </p>
         </motion.main>
       </motion.div>
 
       {/* Scrolls in below the first screen */}
       <IndexGrid light />
+
+      {/* Faint scanlines and vignette over everything while in terminal mode */}
+      {terminal && <div aria-hidden className="terminal-screen" />}
 
       {/* Lined up with the left edge of the text (395px column). Slides out of the bottom of the page on scroll, and back in at the top */}
       <motion.a
@@ -162,7 +177,7 @@ export default function Home() {
         href="https://cal.com/hazarnlnl/intro-with-hazar"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-4 left-[max(1rem,calc(50%-197.5px))] sm:bottom-5 z-40 rounded-full bg-button px-4 py-2.5 text-[13px] leading-[18px] font-semibold whitespace-nowrap tracking-[-0.04em] text-button-text transition-colors duration-150 hover:bg-button-hover"
+        className="terminal-button fixed bottom-4 left-[max(1rem,calc(50%-197.5px))] sm:bottom-5 z-40 rounded-full bg-button px-4 py-2.5 text-[13px] leading-[18px] font-semibold whitespace-nowrap tracking-[-0.04em] text-button-text transition-colors duration-150 hover:bg-button-hover"
       >
         Start a project
       </motion.a>
