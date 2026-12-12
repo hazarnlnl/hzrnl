@@ -214,7 +214,7 @@ export default function IndexGrid({ light = false }: IndexGridProps) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className={`p-3 sm:p-5 ${light ? "bg-background" : "min-h-svh bg-[#141414]"}`}>
+      <div className={`p-3 sm:p-5 ${light ? "dim-in-dark bg-background" : "min-h-svh bg-[#141414]"}`}>
         {/* On the homepage the grid sits below the fold, so nothing there needs priority */}
         <div className="mx-auto flex max-w-[640px] gap-3">
           {toColumns(items, COLUMNS).map((column, c) => (

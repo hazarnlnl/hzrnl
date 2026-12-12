@@ -49,3 +49,12 @@ html {
   scroll-behavior: auto;
   -webkit-overflow-scrolling: touch;
 }
+
+/* Dark mode: tone the gallery's bright whites down to a soft grey so they don't glare.
+   Blacks stay black; everything is scaled, so whites land around #c4c4c4. */
+@media (prefers-color-scheme: dark) {
+  .dim-in-dark img,
+  .dim-in-dark video {
+    filter: brightness(0.77);
+  }
+}
