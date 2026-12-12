@@ -105,6 +105,9 @@ html[data-mode="terminal"] .terminal-button:hover {
 /* Links turn pink and underlined, like a terminal homepage */
 html[data-mode="terminal"] .terminal-copy a,
 html[data-mode="terminal"] .terminal-copy button {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
   color: var(--terminal-link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
