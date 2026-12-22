@@ -6,10 +6,12 @@ type HeaderProps = {
   terminal?: boolean;
 };
 
+// The goat is a mask filled with the text color, so it follows light, dark and terminal mode.
+// The glow sits on the outer span because a mask would cut it off.
 const Logo = () => (
-  <svg viewBox="0 0 1181 607" aria-hidden className="terminal-logo block h-[18px] w-auto fill-current">
-    <path d="M701 21 975 0 804 188 1159 122 1181 252 722 293 1005 510 645 540 554 369 339 607H20L392 341 15 402 0 338 428 253 341 96H477L555 189Z" />
-  </svg>
+  <span aria-hidden className="terminal-logo block">
+    <span className="block aspect-[480/245] h-8 bg-current [mask:url(/goat-logo.webp)_center/contain_no-repeat]" />
+  </span>
 );
 
 // Just the logo, its left edge lined up with the text column below
