@@ -66,6 +66,7 @@ html[data-mode="terminal"] {
 html[data-mode="terminal"] .terminal-copy {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-weight: 300;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.02em;
   text-shadow: var(--phosphor-glow);
@@ -83,6 +84,7 @@ html[data-mode="terminal"] .terminal-button {
   border-radius: 0;
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-weight: 300;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.02em;
   text-shadow: var(--phosphor-glow);
@@ -113,8 +115,8 @@ html[data-mode="terminal"] .terminal-copy button {
 
 html[data-mode="terminal"] .terminal-cursor {
   display: inline-block;
-  width: 7px;
-  height: 13px;
+  width: 6px;
+  height: 11px;
   margin-left: 6px;
   vertical-align: -2px;
   background: var(--foreground);
