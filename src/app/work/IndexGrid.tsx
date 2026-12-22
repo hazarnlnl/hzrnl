@@ -17,7 +17,6 @@ type IndexGridProps = { light?: boolean };
 
 const items: IndexItem[] = images.map((item) => ({ ...item, src: `/work/${item.src}` }));
 
-const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const VIDEO_REGEX = /\.(mp4|webm|mov)$/i;
 
 // Fill columns left to right, always dropping the next item into the shortest
@@ -36,9 +35,16 @@ function toColumns(items: IndexItem[], count: number) {
 // Next's optimizer would flatten GIFs to their first frame
 const isGif = (src: string) => src.toLowerCase().endsWith(".gif");
 
-type MediaProps = { item: IndexItem; sizes: string; priority?: boolean; decoding?: "sync" | "async" };
+type MediaProps = {
+  item: IndexItem;
+  sizes: string;
+  priority?: boolean;
+  // Load right away instead of when scrolled near
+  eager?: boolean;
+  decoding?: "sync" | "async";
+};
 
-function Media({ item, sizes, priority, decoding = "async" }: MediaProps) {
+function Media({ item, sizes, priority, eager, decoding = "async" }: MediaProps) {
   if (VIDEO_REGEX.test(item.src)) {
     return (
       <video
@@ -60,6 +66,7 @@ function Media({ item, sizes, priority, decoding = "async" }: MediaProps) {
       height={item.height}
       sizes={sizes}
       priority={priority}
+      loading={eager && !priority ? "eager" : undefined}
       decoding={decoding}
       unoptimized={isGif(item.src)}
       className="block h-full w-full object-cover"
@@ -100,47 +107,12 @@ function usePreloadZoomed() {
   }, []);
 }
 
-// Gap between one picture appearing and the next
-const REVEAL_MS = 160;
-
 const ZOOM = { type: "spring", stiffness: 260, damping: 32 } as const;
-
-// Pictures that scroll into view together wait in line and appear one by one, in list order
-function useRevealQueue() {
-  const [shown, setShown] = useState<ReadonlySet<string>>(new Set());
-  const queue = useRef<{ id: string; index: number }[]>([]);
-  const timer = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
-
-  useEffect(
-    () => () => {
-      clearInterval(timer.current);
-      timer.current = undefined;
-    },
-    [],
-  );
-
-  const reveal = useCallback((id: string, index: number) => {
-    queue.current.push({ id, index });
-    queue.current.sort((a, b) => a.index - b.index);
-    timer.current ??= setInterval(() => {
-      const next = queue.current.shift();
-      if (next) {
-        setShown((prev) => new Set(prev).add(next.id));
-      } else {
-        clearInterval(timer.current);
-        timer.current = undefined;
-      }
-    }, REVEAL_MS);
-  }, []);
-
-  return { shown, reveal };
-}
 
 export default function IndexGrid({ light = false }: IndexGridProps) {
   const [open, setOpen] = useState<Open | null>(null);
   // Tile that is flying back into the grid; kept above the fading backdrop until it lands
   const [returning, setReturning] = useState<string | null>(null);
-  const { shown, reveal } = useRevealQueue();
   usePreloadZoomed();
   const openItem = open ? items[open.index] : null;
   const viewer = useRef<HTMLDivElement>(null);
@@ -215,7 +187,7 @@ export default function IndexGrid({ light = false }: IndexGridProps) {
   return (
     <MotionConfig reducedMotion="user">
       <div className={`p-3 sm:p-5 ${light ? "bg-background" : "min-h-svh bg-[#141414]"}`}>
-        {/* On the homepage the grid sits below the fold, so nothing there needs priority */}
+        {/* Every tile loads up front so nothing pops in while scrolling */}
         <div className="mx-auto flex max-w-[640px] gap-3">
           {toColumns(items, COLUMNS).map((column, c) => (
             <div key={c} className="flex min-w-0 flex-1 flex-col gap-3">
@@ -234,14 +206,7 @@ export default function IndexGrid({ light = false }: IndexGridProps) {
                       openAt({ index, thumb: e.currentTarget.querySelector("img")?.currentSrc })
                     }
                     onLayoutAnimationComplete={() => setReturning((r) => (r === id ? null : r))}
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={shown.has(id) ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-                    onViewportEnter={() => reveal(id, index)}
-                    viewport={{ once: true, amount: 0.1 }}
-                    transition={{
-                      layout: ZOOM,
-                      default: { duration: 0.6, ease: EASE_OUT },
-                    }}
+                    transition={{ layout: ZOOM }}
                     className={`group relative block w-full cursor-default overflow-hidden ${
                       light ? "bg-surface" : "bg-[#1c1c1c]"
                     }`}
@@ -249,7 +214,7 @@ export default function IndexGrid({ light = false }: IndexGridProps) {
                     aria-label={`Open ${item.alt}`}
                   >
                     <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.01]">
-                      <Media item={item} sizes="(min-width: 680px) 314px, 50vw" priority={!light && index < 4} />
+                      <Media item={item} sizes="(min-width: 680px) 314px, 50vw" priority={index < 4} eager />
                     </div>
                   </motion.button>
                 );

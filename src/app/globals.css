@@ -78,7 +78,7 @@ html[data-mode="terminal"] .terminal-logo {
 }
 
 html[data-mode="terminal"] .terminal-button {
-  background: transparent;
+  background: var(--background); /* solid, since it sits over the images */
   color: var(--foreground);
   border: 1px solid rgba(180, 245, 210, 0.5);
   border-radius: 0;
@@ -92,7 +92,7 @@ html[data-mode="terminal"] .terminal-button {
 }
 
 html[data-mode="terminal"] .terminal-button:hover {
-  background: rgba(180, 245, 210, 0.08);
+  background: #0e1411;
 }
 
 /* Links turn pink and underlined, like a terminal homepage */

@@ -89,12 +89,12 @@ export default function Home() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* A shorter top row lifts the text a little above the center of the screen */}
+      {/* A little shorter than the screen, so the top of the images shows below the text */}
       <motion.div
         variants={pageVariants}
         initial="hidden"
         animate="visible"
-        className="grid min-h-svh grid-rows-[2fr_auto_3fr] justify-items-center gap-y-8 bg-background px-4 font-semibold text-foreground"
+        className="grid min-h-[calc(100svh-56px)] grid-rows-[6fr_auto_7fr] justify-items-center gap-y-8 bg-background px-4 font-semibold text-foreground"
       >
         <Header terminal={terminal} onToggleTerminal={() => setTerminal((t) => !t)} />
 
@@ -162,7 +162,7 @@ export default function Home() {
         </motion.main>
       </motion.div>
 
-      {/* Scrolls in below the first screen */}
+      {/* Peeks in at the bottom of the first screen */}
       <IndexGrid light />
 
       {/* Faint scanlines and vignette over everything while in terminal mode */}
