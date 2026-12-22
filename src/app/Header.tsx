@@ -10,7 +10,7 @@ type HeaderProps = {
 // The glow sits on the outer span because a mask would cut it off.
 const Logo = () => (
   <span aria-hidden className="terminal-logo block">
-    <span className="block aspect-[480/245] h-8 bg-current [mask:url(/goat-logo.webp)_center/contain_no-repeat]" />
+    <span className="block aspect-[480/245] h-6 bg-current [mask:url(/goat-logo.webp)_center/contain_no-repeat]" />
   </span>
 );
 
