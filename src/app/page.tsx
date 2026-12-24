@@ -112,8 +112,9 @@ export default function Home() {
               className="transition-opacity duration-150 hover:opacity-50"
             >
               Prompt Journey
-            </a>{" "}
-            and Founder of{" "}
+            </a>
+            <br />
+            Founder of{" "}
             <a
               href="https://dazedbrowser.com"
               target="_blank"
@@ -122,7 +123,6 @@ export default function Home() {
             >
               Dazed
             </a>
-            .
           </p>
           <p>
             I turn rough ideas into first versions people can actually use, fast. Then I stay on to design and build
