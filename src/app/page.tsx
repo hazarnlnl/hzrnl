@@ -104,7 +104,7 @@ export default function Home() {
         >
           <p>Hey, I’m Hazar, a design founder.</p>
           <p>
-            Currently co-founder of{" "}
+            Co-founder of{" "}
             <a
               href="https://thepromptjourney.com"
               target="_blank"
@@ -112,6 +112,15 @@ export default function Home() {
               className="transition-opacity duration-150 hover:opacity-50"
             >
               Prompt Journey
+            </a>{" "}
+            and Founder of{" "}
+            <a
+              href="https://dazedbrowser.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-opacity duration-150 hover:opacity-50"
+            >
+              Dazed
             </a>
             .
           </p>
