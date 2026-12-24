@@ -60,7 +60,9 @@ html[data-mode="terminal"] {
   --muted: #5f9a7c;
   --surface: #0b0c10;
   --terminal-link: #ff6ec7; /* pink, underlined */
-  --phosphor-glow: 0 0 3px rgba(180, 245, 210, 0.4), 0 0 12px rgba(120, 240, 190, 0.14);
+  /* Lit from within: a tight bright core, a soft halo, then a wide faint spill */
+  --phosphor-glow: 0 0 1px rgba(210, 255, 230, 0.45), 0 0 6px rgba(130, 245, 190, 0.4), 0 0 20px rgba(90, 235, 170, 0.28);
+  --link-glow: 0 0 1px rgba(255, 170, 222, 0.45), 0 0 6px rgba(255, 110, 199, 0.42), 0 0 20px rgba(255, 80, 190, 0.3);
 }
 
 html[data-mode="terminal"] .terminal-copy {
@@ -74,7 +76,12 @@ html[data-mode="terminal"] .terminal-copy {
 }
 
 html[data-mode="terminal"] .terminal-logo {
-  filter: drop-shadow(0 0 3px rgba(180, 245, 210, 0.4));
+  filter: drop-shadow(0 0 2px rgba(130, 245, 190, 0.4)) drop-shadow(0 0 9px rgba(90, 235, 170, 0.3));
+}
+
+/* The dimmer label glows less, so it still sits back */
+html[data-mode="terminal"] .terminal-copy .text-muted {
+  text-shadow: 0 0 6px rgba(130, 245, 190, 0.2);
 }
 
 html[data-mode="terminal"] .terminal-button {
@@ -88,6 +95,7 @@ html[data-mode="terminal"] .terminal-button {
   text-transform: uppercase;
   letter-spacing: 0.02em;
   text-shadow: var(--phosphor-glow);
+  box-shadow: 0 0 14px rgba(90, 235, 170, 0.14), inset 0 0 10px rgba(90, 235, 170, 0.08);
   padding-block: 9px;
 }
 
@@ -105,7 +113,7 @@ html[data-mode="terminal"] .terminal-copy button {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-shadow: 0 0 3px rgba(255, 110, 199, 0.45), 0 0 12px rgba(255, 110, 199, 0.15);
+  text-shadow: var(--link-glow);
 }
 
 /* Blinking block cursor after the last line, only in terminal mode */
@@ -120,6 +128,7 @@ html[data-mode="terminal"] .terminal-cursor {
   margin-left: 6px;
   vertical-align: -2px;
   background: var(--foreground);
+  box-shadow: 0 0 6px rgba(130, 245, 190, 0.45), 0 0 16px rgba(90, 235, 170, 0.25);
   opacity: 0.9;
   animation: terminal-blink 1.1s steps(1) infinite;
 }
@@ -144,11 +153,11 @@ html[data-mode="terminal"] .terminal-cursor {
   }
   94% {
     transform: translateX(-1.5px);
-    text-shadow: -1.5px 0 rgba(255, 70, 120, 0.45), 1.5px 0 rgba(70, 210, 255, 0.45), 0 0 3px rgba(180, 245, 210, 0.4);
+    text-shadow: -1.5px 0 rgba(255, 70, 120, 0.45), 1.5px 0 rgba(70, 210, 255, 0.45), var(--phosphor-glow);
   }
   95.5% {
     transform: translateX(1px) skewX(-2deg);
-    text-shadow: 1px 0 rgba(255, 70, 120, 0.4), -1px 0 rgba(70, 210, 255, 0.4), 0 0 3px rgba(180, 245, 210, 0.4);
+    text-shadow: 1px 0 rgba(255, 70, 120, 0.4), -1px 0 rgba(70, 210, 255, 0.4), var(--phosphor-glow);
   }
   97% {
     transform: none;
