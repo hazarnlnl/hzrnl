@@ -103,32 +103,36 @@ export default function Home() {
           className="terminal-copy flex max-w-[395px] flex-col gap-4 text-[13px] leading-[16px] tracking-[-0.04em]"
         >
           <p>Hey, I’m Hazar, a design founder.</p>
+          {/* Titles sit indented from the text around them */}
+          <div className="flex flex-col gap-2 pl-8">
+            <p>
+              Co-founder of{" "}
+              <a
+                href="https://thepromptjourney.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-opacity duration-150 hover:opacity-50"
+              >
+                Prompt Journey
+              </a>
+            </p>
+            <p>
+              Founder of{" "}
+              <a
+                href="https://dazedbrowser.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-opacity duration-150 hover:opacity-50"
+              >
+                Dazed
+              </a>
+            </p>
+          </div>
           <p>
-            Co-founder of{" "}
-            <a
-              href="https://thepromptjourney.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-opacity duration-150 hover:opacity-50"
-            >
-              Prompt Journey
-            </a>
-            <br />
-            Founder of{" "}
-            <a
-              href="https://dazedbrowser.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-opacity duration-150 hover:opacity-50"
-            >
-              Dazed
-            </a>
+            My work covers product, brand and web design for tech companies, and the growth that follows launch. Half of
+            it is for clients, half for companies of my own.
           </p>
-          <p>
-            I build products and grow them, from the first rough idea to real users. I care about the craft, because
-            it’s what makes people stay.
-          </p>
-          <p>Outside of all these, I travel the world and make music. Both find their way into the work.</p>
+          <p>Outside of all this, I travel the world and make music. Both find their way into the work.</p>
           <div>
             <p className="text-muted">Clients include</p>
             <ul className="mt-4">
