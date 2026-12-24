@@ -125,8 +125,8 @@ export default function Home() {
             </a>
           </p>
           <p>
-            I turn rough ideas into first versions people can actually use, fast. Then I stay on to design and build
-            them into the real product.
+            I build products and grow them, from the first rough idea to real users. I care about the craft, because
+            it’s what makes people stay.
           </p>
           <p>Outside of all these, I travel the world and make music. Both find their way into the work.</p>
           <div>
