@@ -103,31 +103,27 @@ export default function Home() {
           className="terminal-copy flex max-w-[395px] flex-col gap-4 text-[13px] leading-[16px] tracking-[-0.04em]"
         >
           <p>Hey, I’m Hazar, a design founder.</p>
-          {/* Titles sit indented from the text around them */}
-          <div className="flex flex-col gap-2 pl-8">
-            <p>
-              Co-founder of{" "}
-              <a
-                href="https://thepromptjourney.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-opacity duration-150 hover:opacity-50"
-              >
-                Prompt Journey
-              </a>
-            </p>
-            <p>
-              Founder of{" "}
-              <a
-                href="https://dazedbrowser.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-opacity duration-150 hover:opacity-50"
-              >
-                Dazed
-              </a>
-            </p>
-          </div>
+          <p>
+            Currently building{" "}
+            <a
+              href="https://thepromptjourney.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-opacity duration-150 hover:opacity-50"
+            >
+              Prompt Journey
+            </a>{" "}
+            and{" "}
+            <a
+              href="https://dazedbrowser.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-opacity duration-150 hover:opacity-50"
+            >
+              Dazed
+            </a>
+            .
+          </p>
           <p>
             My work covers product, brand and web design for tech companies, and the growth that follows launch. Half of
             it is for clients, half for companies of my own.
