@@ -128,7 +128,7 @@ export default function Home() {
             I turn rough ideas into first versions people can actually use, fast. Then I stay on to design and build
             them into the real product.
           </p>
-          <p>Outside of design, I travel the world and make music. Both find their way into the work.</p>
+          <p>Outside of all these, I travel the world and make music. Both find their way into the work.</p>
           <div>
             <p className="text-muted">Clients include</p>
             <ul className="mt-4">
